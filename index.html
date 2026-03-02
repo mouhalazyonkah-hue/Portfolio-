@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>MON PORTFOLIO</title>
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+
+    body {
+      background-color:#2c3e50;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      line-height:3.2;
+      overflow-x:hidden;
+      font-size:35px;
+      padding-top:80px;
+      color:white;
+    }
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      width:100%;
+      background:#333;
+      padding:10px;
+      text-align:center;
+      z-index:10; 
+    }
+
+    nav ul {
+      padding:0;
+      margin:0;
+      list-style: none;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    nav ul li{
+      margin:0 10px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition:color 0.3s ease-in-out;
+    }
+
+    nav ul li a:hover{
+      color:#ccc;
+    }
+
+    .btn{
+      background:#333;
+      color:#fff;
+      padding:10px 20px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      margin:10px;
+    }
+
+    .btn:hover{
+      background-color:#555;
+    }
+
+    img {
+      width: 400px;
+      height: 400px;
+      float:right;
+      margin:20px;
+      padding:10px;
+      border-radius: 50%;
+      object-fit: cover;
+      animation:fade 5s infinite;
+      transition:transform 0.5s ease-in-out;
+    }
+
+    img:hover{
+      transform:scale(1.1);
+    }
+
+    @keyframes fade{
+      0%{opacity:1;}
+      50%{opacity:0;}
+      100%{opacity:1;}
+    }
+
+    #accueil {
+      display:grid; 
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      justify-content:center;
+      height:55vh;
+      background-image:linear-gradient(to bottom,#2c3e50,#3498db);
+      padding:20px;
+      width:100%;
+      text-align:center;
+    }
+
+    #accueil h1{
+      font-size:70px;
+      margin-bottom:50px;
+    }
+
+    #accueil p{
+      font-size:50px;
+      margin-bottom:10px;
+    }
+
+    #accueil .btn{
+      background-color:#3498db;
+      padding:30px 40px;
+      border-radius:10px;
+      font-size:40px;
+    }
+
+    #accueil .btn:hover{
+      background-color:#2980b9;
+    }
+
+    section{
+      background-image:linear-gradient(to bottom,#2c3e50,#3498db);
+      margin-bottom: 50px;
+      padding: 50px;
+      border-radius: 50px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      transition:all 0.3s ease-in-out;
+      width:100%;
+    }
+
+    section h2{
+      font-size:80px; 
+      margin:0;
+    }
+
+    section ul{
+      list-style:square;
+      padding-left:20px;
+    }
+
+    section li{
+      margin-bottom:40px;
+    }
+
+    section a{
+      color:#337ab7;
+      text-decoration:none;
+    }
+
+    section a:hover{
+      color:#23527c;
+    }
+
+    section:not(#accueil):hover{
+      animation:section-anim 1s infinite;
+      border-top:10px solid violet;
+    }
+
+    @keyframes section-anim{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+      100%{transform:scale(1);}
+    }
+
+    .container{
+      display:flex;
+      flex-direction:column;
+      align-items:center;      
+      gap:20px;
+    }
+
+    #about,#skills,#projet,#loisir{
+      width:100%;
+      margin:50px;
+    }
+
+    footer{
+      background-color:#333;
+      color:#fff;
+      padding:10px;
+      text-align:center;
+    }
+
+    .nom{
+      font-size:80px;
+      font-style:italic;
+      font-weight:bold;
+      margin-top:100px;
+    }
+
+    .nom span{
+      display:inline-block;
+    }
+
+    .nom .gauche{
+      animation:slide-in-gauche 5s;
+    }
+
+    .nom .droite{
+      animation:slide-in-droite 5s;
+    }
+
+    @keyframes slide-in-gauche{
+      from{transform:translateX(-100%);}
+      to{transform:translateX(0);}
+    }
+
+    @keyframes slide-in-droite{
+      from{transform:translateX(100%);}
+      to{transform:translateX(0);}
+    }
+
+    .image-container{
+      float:right;
+      text-align:left;
+      margin-right:20px;
+    }
+
+    .fleche{
+      display:inline-block;
+      animation:fleche-anim 1s infinite;
+    }
+
+    @keyframes fleche-anim{
+      0%{transform:translateX(0);}
+      50%{transform:translateX(5px);}
+      100%{transform:translateX(0);}
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#projet">Projet</a></li>
+      <li><a href="#loisir">Loisir</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="accueil">
+    <h1>BIENVENUE SUR MON PORTFOLIO</h1>
+    <div class="image-container">
+      <img src="IMG_.jpg" alt="IMG_.jpg">
+      <p class="nom">
+        <span class="gauche">MOUHALAZ</span>
+        <span class="droite">YONKAH</span>
+      </p>
+    </div>
+    <p>Je suis un développeur web passionné.</p>
+    <button class="btn" id="btn-travail">Decouvrir mon travail <span class="fleche"> &gt;&gt;&gt;</span></button>
+  </section>
+
+ <div id="sections" style="display:none;">
+    <div class="container">
+      <section id="about">
+        <h2>À propos de moi</h2>
+        <ul>
+          <li>Je suis un étudiant en informatique à l'Université de l'E.M.I.T FIANARANTSOA.</li>
+          <li>Je suis passionné par la programmation.</li>
+          <li>Je suis toujours à la recherche de nouvelles technologies.</li>
+          <li>Je suis également un grand amateur de musique et de sport.</li>
+        </ul>
+      </section>
+
+      <section id="skills">
+        <h2>Mes compétences :</h2>
+        <ul>
+          <li>Développement web (HTML, CSS)</li>
+          <li>Base de données</li>
+          <li>Bureautique (Microsoft Word, Excel, PowerPoint)</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="container">
+      <section id="projet">
+        <h2>Mon projet :</h2>
+        <ul>
+          <li>Recherche d'un stage ou d'un emploi pour acquérir de l'expérience.</li>
+          <li>Objectif : devenir un développeur web compétent et contribuer au succès d'une équipe.</li>
+        </ul>
+      </section>
+
+      <section id="loisir">
+        <h2>Loisirs :</h2>
+        <ul>
+          <li>Football</li>
+          <li>Tennis</li>
+          <li>Lecture</li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="contact">
+      <h2>Contacts</h2>
+      <ul>
+        <li><strong>Téléphone :</strong> 038 92 292 98 / 032 98 938 28</li>
+        <li><strong>Facebook :</strong> Mouhalaz yonkah</li>
+        <li><strong>Email :</strong> <a href="mailto:mouhalazyonkah@gmail.com">mouhalazyonkah@gmail.com</a></li>
+      </ul>
+    </section>
+ </div>
+
+  <footer>
+    <p>&copy;2026 Mon portfolio</p>
+  </footer>
+
+  <script>
+    document.getElementById('btn-travail').addEventListener('click', function() {
+      document.getElementById('sections').style.display = 'block';
+      window.location.href='#about';
+    });
+
+    document.querySelector('a[href="#accueil"]').addEventListener('click',function(){
+      const gauche = document.querySelector('.nom .gauche');
+      const droite = document.querySelector('.nom .droite');
+      gauche.style.animation='none';
+      droite.style.animation='none';
+      setTimeout(function(){
+        gauche.style.animation='slide-in-gauche 5s';
+        droite.style.animation='slide-in-droite 5s';
+      },10);
+    });
+  </script>
+
+</body>
+</html>
